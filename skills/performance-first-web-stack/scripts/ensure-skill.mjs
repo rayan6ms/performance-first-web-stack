@@ -29,28 +29,30 @@ var agents_default = [
     label: "AdaL",
     local: ".adal/skills",
     global: "HOME/.adal/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "aider-desk",
     label: "AiderDesk",
     local: ".aider-desk/skills",
     global: "HOME/.aider-desk/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "amp",
     label: "Amp",
     local: ".agents/skills",
     global: "CONFIG/agents/skills",
-    popular: true
+    popular: false
   },
   {
     id: "antigravity",
     label: "Antigravity",
     local: ".agents/skills",
     global: "HOME/.gemini/config/skills",
-    popular: false,
+    popular: true,
     legacyGlobal: [
       "HOME/.gemini/antigravity/skills"
     ]
@@ -67,21 +69,24 @@ var agents_default = [
     label: "AstrBot",
     local: "data/skills",
     global: "HOME/.astrbot/data/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "augment",
     label: "Augment",
     local: ".augment/skills",
     global: "HOME/.augment/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "autohand-code",
     label: "Autohand Code CLI",
     local: ".autohand/skills",
     global: "AUTOHAND/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "claude-code",
@@ -95,35 +100,39 @@ var agents_default = [
     label: "Cline",
     local: ".agents/skills",
     global: "HOME/.agents/skills",
-    popular: true
+    popular: false
   },
   {
     id: "codestudio",
     label: "Code Studio",
     local: ".codestudio/skills",
     global: "HOME/.codestudio/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "codearts-agent",
     label: "CodeArts Agent",
     local: ".codeartsdoer/skills",
     global: "HOME/.codeartsdoer/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "codebuddy",
     label: "CodeBuddy",
     local: ".codebuddy/skills",
     global: "HOME/.codebuddy/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "codemaker",
     label: "Codemaker",
     local: ".codemaker/skills",
     global: "HOME/.codemaker/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "codex",
@@ -137,28 +146,32 @@ var agents_default = [
     label: "Command Code",
     local: ".commandcode/skills",
     global: "HOME/.commandcode/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "continue",
     label: "Continue",
     local: ".continue/skills",
     global: "HOME/.continue/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "cortex",
     label: "Cortex Code",
     local: ".cortex/skills",
     global: "HOME/.snowflake/cortex/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "crush",
     label: "Crush",
     local: ".crush/skills",
     global: "HOME/.config/crush/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "cursor",
@@ -172,56 +185,64 @@ var agents_default = [
     label: "Deep Agents",
     local: ".agents/skills",
     global: "HOME/.deepagents/agent/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "devin",
     label: "Devin for Terminal",
     local: ".devin/skills",
     global: "CONFIG/devin/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "dexto",
     label: "Dexto",
     local: ".agents/skills",
     global: "HOME/.agents/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "droid",
     label: "Droid",
     local: ".agents/skills",
     global: "HOME/.factory/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "eve",
     label: "Eve",
     local: "agent/skills",
     global: null,
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "firebender",
     label: "Firebender",
     local: ".agents/skills",
     global: "HOME/.firebender/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "forgecode",
     label: "ForgeCode",
     local: ".forge/skills",
     global: "HOME/.forge/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "fx",
     label: "fx",
     local: ".fx/skills",
     global: "HOME/.fx/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "gemini-cli",
@@ -242,161 +263,183 @@ var agents_default = [
     label: "Goose",
     local: ".goose/skills",
     global: "CONFIG/goose/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "grok",
     label: "Grok Build",
     local: ".grok/skills",
     global: "GROK/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "hermes-agent",
     label: "Hermes Agent",
     local: ".hermes/skills",
     global: "HERMES/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "bob",
     label: "IBM Bob",
     local: ".bob/skills",
     global: "HOME/.bob/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "iflow-cli",
     label: "iFlow CLI",
     local: ".iflow/skills",
     global: "HOME/.iflow/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "inference-sh",
     label: "inference.sh",
     local: ".inferencesh/skills",
     global: "HOME/.inferencesh/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "jazz",
     label: "Jazz",
     local: ".jazz/skills",
     global: "HOME/.jazz/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "junie",
     label: "Junie",
     local: ".junie/skills",
     global: "HOME/.junie/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "kilo",
     label: "Kilo Code",
     local: ".agents/skills",
     global: "HOME/.kilo/skills",
-    popular: true
+    popular: false
   },
   {
     id: "kimchi",
     label: "Kimchi",
     local: ".kimchi/skills",
     global: "HOME/.config/kimchi/harness/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "kimi-code-cli",
     label: "Kimi Code CLI",
     local: ".agents/skills",
     global: "HOME/.agents/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "kiro-cli",
     label: "Kiro CLI",
     local: ".kiro/skills",
     global: "HOME/.kiro/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "kode",
     label: "Kode",
     local: ".kode/skills",
     global: "HOME/.kode/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "lingma",
     label: "Lingma",
     local: ".lingma/skills",
     global: "HOME/.lingma/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "loaf",
     label: "Loaf",
     local: ".agents/skills",
     global: "HOME/.agents/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "mcpjam",
     label: "MCPJam",
     local: ".mcpjam/skills",
     global: "HOME/.mcpjam/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "minimax-code",
     label: "MiniMax Code",
     local: ".minimax/skills",
     global: "HOME/.minimax/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "mistral-vibe",
     label: "Mistral Vibe",
     local: ".vibe/skills",
     global: "VIBE/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "moxby",
     label: "Moxby",
     local: ".moxby/skills",
     global: "HOME/.moxby/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "mux",
     label: "Mux",
     local: ".mux/skills",
     global: "HOME/.mux/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "neovate",
     label: "Neovate",
     local: ".neovate/skills",
     global: "HOME/.neovate/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "ona",
     label: "Ona",
     local: ".ona/skills",
     global: "HOME/.ona/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "openclaw",
     label: "OpenClaw",
     local: "skills",
     global: "HOME/.openclaw/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "opencode",
@@ -410,70 +453,80 @@ var agents_default = [
     label: "OpenHands",
     local: ".openhands/skills",
     global: "HOME/.openhands/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "pi",
     label: "Pi",
     local: ".agents/skills",
     global: "HOME/.agents/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "pochi",
     label: "Pochi",
     local: ".pochi/skills",
     global: "HOME/.pochi/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "posit-assistant",
     label: "Posit Assistant",
     local: ".posit/assistant/skills",
     global: "HOME/.posit/assistant/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "promptscript",
     label: "PromptScript",
     local: ".agents/skills",
     global: null,
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "qoder",
     label: "Qoder",
     local: ".qoder/skills",
     global: "HOME/.qoder/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "qoder-cn",
     label: "Qoder CN",
     local: ".qoder/skills",
     global: "HOME/.qoder-cn/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "qwen-code",
     label: "Qwen Code",
     local: ".qwen/skills",
     global: "HOME/.qwen/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "reasonix",
     label: "Reasonix",
     local: ".reasonix/skills",
     global: "HOME/.reasonix/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "replit",
     label: "Replit",
     local: ".agents/skills",
     global: "CONFIG/agents/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "roo",
@@ -487,49 +540,56 @@ var agents_default = [
     label: "Rovo Dev",
     local: ".rovodev/skills",
     global: "HOME/.rovodev/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "sarvam-code",
     label: "Sarvam Code",
     local: ".agents/skills",
     global: "HOME/.agents/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "tabnine-cli",
     label: "Tabnine CLI",
     local: ".tabnine/agent/skills",
     global: "HOME/.tabnine/agent/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "terramind",
     label: "Terramind",
     local: ".terramind/skills",
     global: "HOME/.terramind/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "tinycloud",
     label: "Tinycloud",
     local: ".tinycloud/skills",
     global: "HOME/.tinycloud/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "trae",
     label: "Trae",
     local: ".trae/skills",
     global: "HOME/.trae/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "trae-cn",
     label: "Trae CN",
     local: ".trae/skills",
     global: "HOME/.trae-cn/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "universal",
@@ -543,7 +603,8 @@ var agents_default = [
     label: "Warp",
     local: ".agents/skills",
     global: "HOME/.agents/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "windsurf",
@@ -557,7 +618,8 @@ var agents_default = [
     label: "ZCode",
     local: ".zcode/skills",
     global: "HOME/.zcode/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "zed",
@@ -571,14 +633,16 @@ var agents_default = [
     label: "Zencoder",
     local: ".zencoder/skills",
     global: "HOME/.zencoder/skills",
-    popular: false
+    popular: false,
+    legacy: true
   },
   {
     id: "zenflow",
     label: "Zenflow",
     local: ".zencoder/skills",
     global: "HOME/.zencoder/skills",
-    popular: false
+    popular: false,
+    legacy: true
   }
 ];
 
@@ -587,9 +651,9 @@ var companion_catalog_default = [
   {
     id: "impeccable",
     role: "Primary design skill",
-    when: "Default for new interfaces, substantial visual changes, design systems, and iterative critique/refinement. More workflow and tooling than a small edit needs.",
+    when: "Use for design, visual polish, redesign and critique. Preserve the product’s visual direction.",
     repo: "pbakaus/impeccable",
-    ref: "b49177d32788f2dc585c42831d845dacf1ebed2c",
+    ref: "6a5c946804d4429fbc04662917b5f1d1cd276be9",
     license: "LICENSE",
     paths: {
       codex: ".agents/skills/impeccable",
@@ -619,7 +683,7 @@ var companion_catalog_default = [
       "scripts/VERSION",
       "scripts/engine-checksums.txt"
     ],
-    requirements: "The launcher fetches its checksum-verified engine on first use. New design may contact the visual catalog. Hooks and live mode remain opt-in.",
+    requirements: "The launcher fetches a checksum-verified engine on first use. Hooks and live mode are opt-in. For requested live sessions set IMPECCABLE_LIVE_COPY_AGENT=chat or off.",
     extraFiles: {
       opencode: [
         {
@@ -663,8 +727,8 @@ var companion_catalog_default = [
   },
   {
     id: "frontend-design",
-    role: "Lightweight design alternative",
-    when: "Small, quick UI implementations or refinements with an established direction. Text-only aesthetic guidance with a simpler workflow; choose it as the primary design skill for that task.",
+    role: "Optional design alternative",
+    when: "Use when explicitly selected instead of Impeccable.",
     repo: "anthropics/skills",
     ref: "41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f",
     license: "skills/frontend-design/LICENSE.txt",
@@ -681,7 +745,7 @@ var companion_catalog_default = [
     role: "Browser platform companion",
     when: "HTML/CSS/client JavaScript, native interactions, browser support, accessibility, loading, images, or lifecycle. Use its relevant guides; it complements design and component skills rather than choosing the visual style.",
     repo: "GoogleChrome/modern-web-guidance",
-    ref: "64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65",
+    ref: "583b65a74d801452949eee62242c1e432b804b1e",
     license: "LICENSE",
     paths: {
       default: "skills/modern-web-guidance"
@@ -689,7 +753,7 @@ var companion_catalog_default = [
     requiredFiles: [
       "guides/accessibility/accessibility.md"
     ],
-    requirements: "The catalog pins v1.0.1. Match the search/retrieve CLI to the skill version and follow its query instructions. Bundled guides are available offline. Apply the project's runtime, typing, and browser-support requirements."
+    requirements: "Catalog release 1.0.4. Follow the loaded skill’s search and retrieval syntax and skill-version token. Bundled guides work offline."
   },
   {
     id: "shadcn",
@@ -710,10 +774,10 @@ var companion_catalog_default = [
   },
   {
     id: "ui-sdk",
-    role: "Selected UI SDK implementation companion",
-    when: "The user selects UI SDK or the affected workspace uses @ui-sdk/*; compose or extend its behaviors, framework adapters, keyboard/focus/ARIA, and agent interactions. Beta: do not replace suitable existing primitives merely to use this skill.",
+    role: "UI SDK behavior and accessibility skill",
+    when: "Consult for new UI, custom controls and existing @ui-sdk/* components. Evaluation alone never selects a dependency.",
     repo: "vercel-labs/ui",
-    ref: "f01f1739644ce83a0ba09fafc591d4050a2bbe83",
+    ref: "123792385d262fed6243714fc47d47025ed40097",
     license: "LICENSE",
     paths: {
       default: "packages/core/skills/ui-sdk"
@@ -724,7 +788,7 @@ var companion_catalog_default = [
       "references/agent-ready.md",
       "references/testing.md"
     ],
-    requirements: "Use the docs bundled with the selected @ui-sdk package and adapter. The beta.13 Solid adapter requires Solid 2 and @solidjs/web. Installing the skill installs no application packages or agent-action access."
+    requirements: "Read the installed adapter’s docs/llms.txt for its API. Beta adapters require compatible peers (Solid 2 + @solidjs/web or React 19). Skip installation during evaluation. Exposing createAgent or WebMCP actions requires explicit authorization."
   },
   {
     id: "security-audit",
@@ -1109,6 +1173,9 @@ function ensureCompanion(options, context, fetchSource = fetchSkill) {
         entrypoint: realpathSync2(join2(existing, "SKILL.md")),
         managed: Boolean(receipt),
         catalogMatch,
+        pinStatus: receipt ? catalogMatch ? "matched" : "different" : "external",
+        installedRef: receipt?.source.ref ?? null,
+        catalogRef: expected.ref,
         ...integrity !== undefined ? { unchanged: integrity } : {},
         missingActivationFiles: (expected.extras || []).filter((extra) => !existsSync2(join2(dirname2(dirname2(existing)), extra.target))).map((extra) => extra.target)
       };
@@ -1118,7 +1185,8 @@ function ensureCompanion(options, context, fetchSource = fetchSkill) {
     if (!integrity)
       throw new Error(`Edited or incomplete managed skill at ${existing}. Preserve your changes and resolve them before updating.`);
   }
-  const directory = existing ? dirname2(existing) : skillDirectory(selectedAgent, !options.local, { ...context, cwd: directories.at(-1) });
+  const installGlobal = options.local === false;
+  const directory = existing ? dirname2(existing) : skillDirectory(selectedAgent, installGlobal, { ...context, cwd: directories.at(-1) });
   const destination = join2(canonical(directory), companion.id);
   if (existing && stat2(existing)?.isSymbolicLink() && options.update)
     throw new Error(`Updates preserve symlinked skills: ${existing}`);
@@ -1200,7 +1268,7 @@ function companionMain(args) {
     console.log(`skill <id> --agent <id> [--local|--global] [--project <path>] [--check|--dry-run|--update]
 skill list
 
-Reuse an accessible companion; missing skills install globally. --local/--global restrict lookup and installation to that scope. --check exits 2 when missing, without writes/network. --update applies the catalog pin only to unchanged copies managed by this helper; combine with --dry-run to preview.`);
+Reuse an accessible companion (local or global); missing skills install locally in the current project. Pass --global to install for all projects. --local/--global restrict lookup and installation to that scope. --check exits 2 when missing, without writes/network. --update applies the catalog pin only to unchanged copies managed by this helper; combine with --dry-run to preview.`);
     return;
   }
   if (args[0] === "list") {

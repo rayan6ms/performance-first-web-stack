@@ -7,25 +7,25 @@ Setup installs the CLI and both skills globally. You choose the agents; none is 
 With [Bun](https://bun.com/docs/installation) and [Git](https://git-scm.com/downloads):
 
 ```sh
-bun x --bun github:rayan6ms/performance-first-web-stack#v0.1.19
+bun x --bun github:rayan6ms/performance-first-web-stack#v0.2.0
 ```
 
 With curl and either Bun or Node.js 22+ (Linux/macOS):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/rayan6ms/performance-first-web-stack/v0.1.19/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/rayan6ms/performance-first-web-stack/v0.2.0/install.sh | sh
 ```
 
 With Node.js 22+ and Git:
 
 ```sh
-npx --yes github:rayan6ms/performance-first-web-stack#v0.1.19
+npx --yes github:rayan6ms/performance-first-web-stack#v0.2.0
 ```
 
 With pnpm, Node.js 22+ and Git:
 
 ```sh
-pnpm dlx github:rayan6ms/performance-first-web-stack#v0.1.19
+pnpm dlx github:rayan6ms/performance-first-web-stack#v0.2.0
 ```
 
 The picker starts with popular agents in alphabetical order. **Other agents** opens the full list in the same picker; Tab switches between views and preserves your selections. Search finds any supported agent directly. Space selects agents and Enter confirms. All popular agents appear when the terminal has room; smaller terminals show a visible range and indicate more agents below.
@@ -71,9 +71,9 @@ Review and back up skill customizations before accepting replacement. `--force` 
 
 ### Existing website policies
 
-Kickoff saves a project policy snapshot, usually under `docs/stack/`. Skill updates leave that snapshot, project decisions, and application dependencies unchanged.
+Skill updates replace only the installed skill files and leave existing project `AGENTS.md`, `docs/decisions.md` (or `docs/stack-decisions.md`), optional `docs/stack/` snapshots, and application dependencies unchanged. Dependency upgrades or architecture migrations are separate work; rerunning kickoff is unnecessary.
 
-To refresh an existing website, ask your agent to compare its snapshot with the newly installed profile, merge the applicable policy changes while preserving local rules and decisions, and update the snapshot's provenance and decision record. Preserve the upstream `SOURCE.json` marker and label local modifications separately. Review the resulting diff and run checks for any affected configuration. Dependency upgrades or architecture migrations are separate work; rerunning kickoff is unnecessary.
+The picker highlights common agents. Earlier identifiers remain available through `--agent`. Run the CLI’s `agents` command for all IDs.
 
 ## On-demand companion skills
 
@@ -81,13 +81,13 @@ The stack guides agents to the relevant design, browser, component, and security
 
 ```sh
 performance-stack skill list
-performance-stack skill ui-sdk --agent codex
+performance-stack skill modern-web-guidance --agent antigravity
 performance-stack skill security-audit --agent claude-code
 ```
 
-Each command reuses an accessible copy or installs only that skill for the specified agent. Explicit `--local` or `--global` restricts lookup and installation to that scope; without either flag, a missing skill installs globally. Use `--check` for an offline package check or `--dry-run` to preview. Required engines, host activation, application libraries, and audit capabilities are reported separately. Removing the stack preserves these separately installed companions.
+Each command reuses an accessible copy (local or global) or installs missing skills **project-locally** so one project's companion never leaks into unrelated sessions. Pass `--global` to install globally, `--local` to restrict lookup/installation to the project, `--check` for an offline check, or `--dry-run` to preview. Removing the stack preserves these separately installed companions.
 
-After updating the stack CLI, use `performance-stack skill <id> --agent <agent-id> --global --update` for deliberate companion updates. Updates apply the catalog pin and preserve edited or unrecognized copies; they do not fetch an unreviewed upstream HEAD.
+Use `--check` to compare a managed installation with the bundled revision. A `different` pin status indicates a mismatch in either direction. External copies stay with their original updater. After updating the stack CLI, use `performance-stack skill <id> --agent <agent-id> --update` (add `--global` for a global copy) for deliberate companion updates. Updates apply the catalog pin and preserve edited or unrecognized copies; they do not fetch an unreviewed upstream HEAD.
 
 ## Removal
 

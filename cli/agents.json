@@ -4,28 +4,30 @@
     "label": "AdaL",
     "local": ".adal/skills",
     "global": "HOME/.adal/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "aider-desk",
     "label": "AiderDesk",
     "local": ".aider-desk/skills",
     "global": "HOME/.aider-desk/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "amp",
     "label": "Amp",
     "local": ".agents/skills",
     "global": "CONFIG/agents/skills",
-    "popular": true
+    "popular": false
   },
   {
     "id": "antigravity",
     "label": "Antigravity",
     "local": ".agents/skills",
     "global": "HOME/.gemini/config/skills",
-    "popular": false,
+    "popular": true,
     "legacyGlobal": [
       "HOME/.gemini/antigravity/skills"
     ]
@@ -42,21 +44,24 @@
     "label": "AstrBot",
     "local": "data/skills",
     "global": "HOME/.astrbot/data/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "augment",
     "label": "Augment",
     "local": ".augment/skills",
     "global": "HOME/.augment/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "autohand-code",
     "label": "Autohand Code CLI",
     "local": ".autohand/skills",
     "global": "AUTOHAND/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "claude-code",
@@ -70,35 +75,39 @@
     "label": "Cline",
     "local": ".agents/skills",
     "global": "HOME/.agents/skills",
-    "popular": true
+    "popular": false
   },
   {
     "id": "codestudio",
     "label": "Code Studio",
     "local": ".codestudio/skills",
     "global": "HOME/.codestudio/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "codearts-agent",
     "label": "CodeArts Agent",
     "local": ".codeartsdoer/skills",
     "global": "HOME/.codeartsdoer/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "codebuddy",
     "label": "CodeBuddy",
     "local": ".codebuddy/skills",
     "global": "HOME/.codebuddy/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "codemaker",
     "label": "Codemaker",
     "local": ".codemaker/skills",
     "global": "HOME/.codemaker/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "codex",
@@ -112,28 +121,32 @@
     "label": "Command Code",
     "local": ".commandcode/skills",
     "global": "HOME/.commandcode/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "continue",
     "label": "Continue",
     "local": ".continue/skills",
     "global": "HOME/.continue/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "cortex",
     "label": "Cortex Code",
     "local": ".cortex/skills",
     "global": "HOME/.snowflake/cortex/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "crush",
     "label": "Crush",
     "local": ".crush/skills",
     "global": "HOME/.config/crush/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "cursor",
@@ -147,56 +160,64 @@
     "label": "Deep Agents",
     "local": ".agents/skills",
     "global": "HOME/.deepagents/agent/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "devin",
     "label": "Devin for Terminal",
     "local": ".devin/skills",
     "global": "CONFIG/devin/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "dexto",
     "label": "Dexto",
     "local": ".agents/skills",
     "global": "HOME/.agents/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "droid",
     "label": "Droid",
     "local": ".agents/skills",
     "global": "HOME/.factory/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "eve",
     "label": "Eve",
     "local": "agent/skills",
     "global": null,
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "firebender",
     "label": "Firebender",
     "local": ".agents/skills",
     "global": "HOME/.firebender/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "forgecode",
     "label": "ForgeCode",
     "local": ".forge/skills",
     "global": "HOME/.forge/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "fx",
     "label": "fx",
     "local": ".fx/skills",
     "global": "HOME/.fx/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "gemini-cli",
@@ -217,161 +238,183 @@
     "label": "Goose",
     "local": ".goose/skills",
     "global": "CONFIG/goose/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "grok",
     "label": "Grok Build",
     "local": ".grok/skills",
     "global": "GROK/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "hermes-agent",
     "label": "Hermes Agent",
     "local": ".hermes/skills",
     "global": "HERMES/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "bob",
     "label": "IBM Bob",
     "local": ".bob/skills",
     "global": "HOME/.bob/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "iflow-cli",
     "label": "iFlow CLI",
     "local": ".iflow/skills",
     "global": "HOME/.iflow/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "inference-sh",
     "label": "inference.sh",
     "local": ".inferencesh/skills",
     "global": "HOME/.inferencesh/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "jazz",
     "label": "Jazz",
     "local": ".jazz/skills",
     "global": "HOME/.jazz/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "junie",
     "label": "Junie",
     "local": ".junie/skills",
     "global": "HOME/.junie/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "kilo",
     "label": "Kilo Code",
     "local": ".agents/skills",
     "global": "HOME/.kilo/skills",
-    "popular": true
+    "popular": false
   },
   {
     "id": "kimchi",
     "label": "Kimchi",
     "local": ".kimchi/skills",
     "global": "HOME/.config/kimchi/harness/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "kimi-code-cli",
     "label": "Kimi Code CLI",
     "local": ".agents/skills",
     "global": "HOME/.agents/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "kiro-cli",
     "label": "Kiro CLI",
     "local": ".kiro/skills",
     "global": "HOME/.kiro/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "kode",
     "label": "Kode",
     "local": ".kode/skills",
     "global": "HOME/.kode/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "lingma",
     "label": "Lingma",
     "local": ".lingma/skills",
     "global": "HOME/.lingma/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "loaf",
     "label": "Loaf",
     "local": ".agents/skills",
     "global": "HOME/.agents/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "mcpjam",
     "label": "MCPJam",
     "local": ".mcpjam/skills",
     "global": "HOME/.mcpjam/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "minimax-code",
     "label": "MiniMax Code",
     "local": ".minimax/skills",
     "global": "HOME/.minimax/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "mistral-vibe",
     "label": "Mistral Vibe",
     "local": ".vibe/skills",
     "global": "VIBE/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "moxby",
     "label": "Moxby",
     "local": ".moxby/skills",
     "global": "HOME/.moxby/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "mux",
     "label": "Mux",
     "local": ".mux/skills",
     "global": "HOME/.mux/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "neovate",
     "label": "Neovate",
     "local": ".neovate/skills",
     "global": "HOME/.neovate/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "ona",
     "label": "Ona",
     "local": ".ona/skills",
     "global": "HOME/.ona/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "openclaw",
     "label": "OpenClaw",
     "local": "skills",
     "global": "HOME/.openclaw/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "opencode",
@@ -385,70 +428,80 @@
     "label": "OpenHands",
     "local": ".openhands/skills",
     "global": "HOME/.openhands/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "pi",
     "label": "Pi",
     "local": ".agents/skills",
     "global": "HOME/.agents/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "pochi",
     "label": "Pochi",
     "local": ".pochi/skills",
     "global": "HOME/.pochi/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "posit-assistant",
     "label": "Posit Assistant",
     "local": ".posit/assistant/skills",
     "global": "HOME/.posit/assistant/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "promptscript",
     "label": "PromptScript",
     "local": ".agents/skills",
     "global": null,
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "qoder",
     "label": "Qoder",
     "local": ".qoder/skills",
     "global": "HOME/.qoder/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "qoder-cn",
     "label": "Qoder CN",
     "local": ".qoder/skills",
     "global": "HOME/.qoder-cn/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "qwen-code",
     "label": "Qwen Code",
     "local": ".qwen/skills",
     "global": "HOME/.qwen/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "reasonix",
     "label": "Reasonix",
     "local": ".reasonix/skills",
     "global": "HOME/.reasonix/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "replit",
     "label": "Replit",
     "local": ".agents/skills",
     "global": "CONFIG/agents/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "roo",
@@ -462,49 +515,56 @@
     "label": "Rovo Dev",
     "local": ".rovodev/skills",
     "global": "HOME/.rovodev/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "sarvam-code",
     "label": "Sarvam Code",
     "local": ".agents/skills",
     "global": "HOME/.agents/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "tabnine-cli",
     "label": "Tabnine CLI",
     "local": ".tabnine/agent/skills",
     "global": "HOME/.tabnine/agent/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "terramind",
     "label": "Terramind",
     "local": ".terramind/skills",
     "global": "HOME/.terramind/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "tinycloud",
     "label": "Tinycloud",
     "local": ".tinycloud/skills",
     "global": "HOME/.tinycloud/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "trae",
     "label": "Trae",
     "local": ".trae/skills",
     "global": "HOME/.trae/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "trae-cn",
     "label": "Trae CN",
     "local": ".trae/skills",
     "global": "HOME/.trae-cn/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "universal",
@@ -518,7 +578,8 @@
     "label": "Warp",
     "local": ".agents/skills",
     "global": "HOME/.agents/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "windsurf",
@@ -532,7 +593,8 @@
     "label": "ZCode",
     "local": ".zcode/skills",
     "global": "HOME/.zcode/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "zed",
@@ -546,13 +608,15 @@
     "label": "Zencoder",
     "local": ".zencoder/skills",
     "global": "HOME/.zencoder/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   },
   {
     "id": "zenflow",
     "label": "Zenflow",
     "local": ".zencoder/skills",
     "global": "HOME/.zencoder/skills",
-    "popular": false
+    "popular": false,
+    "legacy": true
   }
 ]

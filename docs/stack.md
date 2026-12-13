@@ -28,6 +28,8 @@ Use this profile for latency-sensitive APIs, high-traffic public applications, c
 
 ## Design rules
 
+Start with Astro or plain HTML for content and Solid 2 + Vite for a compatible interactive SPA. Add [Supabase](https://supabase.com/docs) for managed authentication, private storage and Postgres when its policies fit, or Rust/Axum for custom server logic. For real-time work keep the server authoritative and test reconnects. Choose Solid SSR when routes benefit from request-time HTML.
+
 1. Keep the request path short and synchronous only for work needed to answer the request.
 2. Put state near the process that owns it; make cross-region writes an explicit product decision.
 3. Keep related business logic in a modular Rust application; split deployment units when independent capacity or failure isolation helps the workload.
@@ -63,7 +65,7 @@ Cloudflare Load Balancing is the recommended managed option for health-based rou
 
 | Layer | Default | Why | Add or replace when |
 | --- | --- | --- | --- |
-| Interactive UI | Solid 2 (`@solidjs/vite-plugin` Start mode) or SolidStart 2 + Solid 1 | Fine-grained updates, SSR, streaming, and route-level loading | Choose Solid 2 Start mode when dependencies support Solid 2; keep SolidStart 2 + Solid 1 for Solid 1 libraries; Astro for content; Marko, Leptos, or HTMX under the rendering profiles below |
+| Interactive UI | Solid 2 + Vite, optional Start mode or SolidStart 2 + Solid 1 | Fine-grained updates, SSR, streaming, and route-level loading | Choose Solid 2 Start mode when dependencies support Solid 2; keep SolidStart 2 + Solid 1 for Solid 1 libraries; Astro for content; Marko, Leptos, or HTMX under the rendering profiles below |
 | Static/content delivery | Astro with islands | Sends little JavaScript and supports pre-rendering | The page is an interactive application rather than content |
 | Frontend tooling | Vite with its supported Rolldown integration, TypeScript, Oxlint (`--type-aware`) + Oxfmt | Fast builds, type-aware linting, and formatting | A required plugin needs a supplementary tool |
 | JavaScript runtime | Bun for tooling and the regional SSR server | One runtime for compatible local tools and server execution | Workers is an alternative edge deployment target with a different runtime |
@@ -79,13 +81,13 @@ Cloudflare Load Balancing is the recommended managed option for health-based rou
 
 ## Frontend architecture
 
-Use [Impeccable](https://github.com/pbakaus/impeccable) as the default agent design skill for new interfaces and substantial visual work. Anthropic's [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) is the lightweight alternative for small, quick UI changes. Both are installed separately from this stack; use one primary design skill per task and preserve the project's brand, components, and browser budgets.
+Use [Impeccable](https://github.com/pbakaus/impeccable) for design and critique, and Modern Web Guidance for browser work. Preserve visual references. Verify the primary journey across realistic states and input devices with the [frontend checks](../skills/performance-first-web-stack/references/frontend-quality.md). Resolve reproducible defects and track unrelated findings separately.
 
-Agents find or install relevant companions on demand using the [skill catalog](../skills/performance-first-web-stack/references/agent-skills.md). [UI SDK](https://github.com/vercel-labs/ui) is a beta option for custom behavior composition, including Solid; retain the default primitives unless a concrete need or user choice favors it, and measure client cost. Cloudflare's security-audit skill supports focused security guidance and explicitly requested audits.
+Follow the [companion catalog](../skills/performance-first-web-stack/references/agent-skills.md). Consult the [UI SDK skill](https://github.com/vercel-labs/ui/tree/main/packages/core/skills/ui-sdk) for new interfaces, custom controls and existing UI SDK projects. Prefer existing or native controls when sufficient. Evaluate beta adapters for concrete value, peer support and client cost before installation.
 
 ### Solid and SolidStart
 
-Solid 2 is stable and moves SSR, server functions (`"use server"`), and app orchestration directly into **`@solidjs/vite-plugin` v3+ Start mode** (`solid({ start: true, ssr: true, serverFunctions: true })`). Standalone **SolidStart 2.x** (`2.2.3`) is effectively in maintenance mode for **Solid 1.9** (and a router below 2.0). Prefer Solid 2 with `@solidjs/web` and `@solidjs/vite-plugin` Start mode when the project's UI, router, and test dependencies support Solid 2; keep SolidStart 2 + Solid 1 as the compatibility path when Solid 1 libraries (`@kobalte/core`, `@astrojs/solid-js`, `@unpic/solid`) are required. Solid 2 changes JSX imports, stores, effect phases, and when writes become visible; use the [Solid 2 migration guide](https://docs.solidjs.com/migration/from-solid-1) for upgrades rather than attempting an in-place SolidStart swap.
+Solid 2 is stable and moves SSR, server functions (`"use server"`), and app orchestration directly into **`@solidjs/vite-plugin` v3+ Start mode** (`solid({ start: true, ssr: true, serverFunctions: true })`). Standalone **SolidStart 2.x** (2.2.x) is effectively in maintenance mode for **Solid 1.9** (and a router below 2.0). Prefer Solid 2 with `@solidjs/web` and `@solidjs/vite-plugin` Start mode when the project's UI, router, and test dependencies support Solid 2; keep SolidStart 2 + Solid 1 as the compatibility path when Solid 1 libraries (`@tanstack/solid-query` 5, `@tanstack/solid-router` 1, `@unpic/solid` 1) are required. Solid 2 changes JSX imports, stores, effect phases, and when writes become visible; use the [Solid 2 migration guide](https://docs.solidjs.com/migration/from-solid-1) for upgrades rather than attempting an in-place SolidStart swap.
 
 For SolidStart 2 on Solid 1, use v2's `vite.config.ts` and one deployment plugin, following its order and environment mapping (v1 Vinxi/`app.config.ts` examples use a different build model). It accepts Vite 8 or 9 and documents Node 24+ as its supported baseline; verify development, build, and production execution separately when using Bun.
 
@@ -99,7 +101,7 @@ Prerender public routes where possible, stream expensive dynamic sections, and h
 
 **[HTMX](https://htmx.org/docs/)** with Axum and escaping server templates is recommended for forms, search, pagination, and partial updates where server-owned HTML fits. Choose a patched major deliberately: HTMX 4 is released under exact `htmx.org` versions (with explicit inheritance, default error-response swaps, and server-based history restoration), while npm `latest` still points to 2.x; follow the [HTMX 4 migration guide](https://four.htmx.org/docs/#migrating-from-htmx-2x-to-4x) when upgrading. Rust can serve pages, fragments, and domain operations directly. Preserve full-page navigation and native forms where possible; verify validation, focus, history, CSRF protection, and full-page versus fragment caching. Account for network round trips and server load; offline-heavy and highly local interaction may favor a client framework.
 
-Solid (Solid 2 Start mode or SolidStart 2 on Solid 1) remains the general interactive default. A selected rendering profile determines its own UI/state/tooling libraries, while sharing accessibility, data ownership, and measurement requirements. It does not require installing the other profiles.
+Prefer Solid 2 + Vite for new compatible SPAs. Select Start mode only when SSR is useful. A selected rendering profile determines its own UI/state/tooling libraries, while sharing accessibility, data ownership, and measurement requirements. It does not require installing the other profiles.
 
 ### Bun, package management, and deployment
 
@@ -135,9 +137,9 @@ Bun-native APIs require Bun execution and are unavailable in browser code, Worke
 
 Use the Vite version supported by the chosen Solid integration and deployment plugin. Current [Vite documentation](https://vite.dev/guide/) describes Rolldown as its production bundler; a separate manual bundler swap is unnecessary for that release line. Oxlint and Oxfmt handle linting and formatting. Enable `oxlint --type-aware` with stable `oxlint-tsgolint` (or the `tsrs` backend when compatible) for type-aware rules such as floating promises; `oxlint --type-aware --type-check` can also surface compiler diagnostics alongside lint rules. Keep a project-wide TypeScript type-check in CI because transpilation and plain linting do not check types.
 
-For new compatible projects, prefer built-in **[Bun type checking](https://bun.com/docs/runtime/check)** with a pinned supporting release, using a script such as `bun check --no-script -p tsconfig.json`. Match its bundled TypeScript baseline to the framework, configuration, and editor; use `-b` where all referenced projects need checking. Compare coverage, diagnostics, and failure exits with supported official TypeScript before switching, retaining the existing checker until compatibility is established. Keep framework checks such as `astro check` and required declaration/code-generation tooling; Bun check emits neither declarations nor incremental build info.
+Prefer `oxlint --type-aware --type-check` with compatible `oxlint-tsgolint` when diagnostics and project coverage match. An alternative is **[Bun type checking](https://bun.com/docs/runtime/check)** with a pinned supporting release, using a script such as `bun check --no-script -p tsconfig.json`. Match its bundled TypeScript baseline to the framework, configuration, and editor; use `-b` where all referenced projects need checking. Compare coverage, diagnostics, and failure exits with supported official TypeScript before switching, retaining the existing checker until compatibility is established. Keep framework checks such as `astro check` and required declaration/code-generation tooling; Bun check emits neither declarations nor incremental build info.
 
-**[tsrs](https://github.com/oxc-project/tsrs)** remains an alternative local accelerator when its [compatibility](https://github.com/oxc-project/tsrs/blob/main/docs/COMPATIBILITY.md) and measured benefit justify it; retain accepted project-wide and framework checks when adding experimental feedback. Avoid redundant default accelerators, bound checker resources, and follow the [checking guidance](../skills/performance-first-web-stack/references/tooling.md#typescript-checking-and-faster-feedback). Faster checking does not establish faster browser execution.
+**[tsrs](https://github.com/oxc-project/tsrs)** remains an alternative local accelerator when its [compatibility](https://github.com/oxc-project/tsrs/blob/main/docs/COMPATIBILITY.md) and measured benefit justify it; retain accepted project-wide and framework checks when adding experimental feedback. Avoid redundant default accelerators, bound checker resources, and follow the [gotchas reference](../skills/performance-first-web-stack/references/gotchas.md#solid--frontend). Faster checking does not establish faster browser execution.
 
 ### Styling and UI
 
@@ -149,7 +151,7 @@ Start with **Tailwind CSS v4** (`@tailwindcss/vite`, Rust/LightningCSS-powered b
 Design tokens → CSS custom properties / Tailwind theme (or StyleX vars) → UI primitives → product components
 ```
 
-For Solid 1, use **Kobalte** or **Ark UI** for accessible primitives. Check actual Solid 2 support before carrying either library into a Solid 2 project. The current UI SDK Solid adapter requires Solid 2, while the current Unpic Solid adapter requires Solid 1. Build one product design system on compatible primitives and verify keyboard navigation, focus management, and reduced-motion behavior.
+Kobalte 2 and Astro’s Solid integration 8 require Solid 2 and `@solidjs/web`. Select older compatible releases on Solid 1. Verify keyboard and remote navigation, focus and reduced motion.
 
 ### State, forms, and validation
 
@@ -171,7 +173,7 @@ Plain functions and `async`/`await` remain the default for simple page coordinat
 
 Set explicit image dimensions, choose responsive image formats by visual quality and delivered bytes with compatible fallbacks, subset fonts while preserving required glyph coverage, and split bundles by route. Reserve lazy loading for off-screen content; the LCP image needs prompt discovery and loading. Keep analytics, editors, charts, and nonessential widgets out of the initial critical path. Measure browser execution and hydration as well as compressed bytes.
 
-Use Google's official **[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance)** for current browser-platform patterns. Prefer suitable native HTML/CSS, preserve essential fallbacks, and record browser/device requirements. The [browser platform reference](../skills/performance-first-web-stack/references/browser-platform.md) covers forms, text scaling, scheduling, fonts, navigation, and page lifecycle without changing the framework defaults.
+Use Google's official **[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance)** for current browser-platform patterns. Prefer suitable native HTML/CSS, preserve essential fallbacks, and record browser/device requirements. The [frontend and quality reference](../skills/performance-first-web-stack/references/frontend-quality.md) covers accessibility, visual fidelity, images, and browser checks without changing the framework defaults.
 
 ## Images and delivery
 
@@ -326,7 +328,7 @@ Turborepo          JavaScript package task graph
 
 Useful platform tools include GitHub Actions, Release Please, Renovate, Just, direnv, SOPS with age, Trivy, `cargo-audit`, `cargo-deny`, `cargo-nextest`, `sccache`, fast linkers (`mold`/`lld`), and `cargo-chef` for container builds. For JS/TS supply-chain hygiene under Bun, keep default-deny lifecycle scripts (`trustedDependencies` only for reviewed packages), configure a release cooldown (`minimumReleaseAge` in `bunfig.toml`), commit `bun.lock` with `--frozen-lockfile`, and run `bun audit`. Use GitHub Actions for checks and release automation; keep credentials in the CI secret store and deploy with short-lived identity where the provider supports it. Treat remote build execution as an optimization with a measured cache hit rate, not a prerequisite for a fast local loop.
 
-Measure checkout, installation, Rust/frontend compilation, test setup/execution, and cache-transfer time before tuning CI. Bound combined worker pools and use affected-task selection only when the graph covers Rust and generated contracts as well as JavaScript. See the [CI guidance](../skills/performance-first-web-stack/references/tooling.md#build-and-ci-performance) for cache correctness, Git history, test isolation, runner choices, and optional hooks.
+Measure checkout, installation, Rust/frontend compilation, test setup/execution, and cache-transfer time before tuning CI. Bound combined worker pools and use affected-task selection only when the graph covers Rust and generated contracts as well as JavaScript. See the [gotchas reference](../skills/performance-first-web-stack/references/gotchas.md#rust-axum--tokio) for Rust build speed and runtime notes.
 
 Expose one documented verification command, such as `bun run verify` or `just verify`, covering applicable non-mutating frontend types, Rust checks, lint/format, meaningful local tests, and contract checks. Keep builds, live-service checks, migrations, and deployment explicit. Prefer stable compatible release combinations; document and pin any required prerelease adapter with its support limits and validation/fallback.
 
@@ -427,7 +429,7 @@ Use Bazel for a large polyglot build graph, remote caching, and reproducible art
 
 #### Specialist optimization
 
-Use profiles and flamegraphs before changing allocators, introducing `unsafe`, or writing a native extension. For measured Rust allocation or memory-access costs, compare contiguous/indexed storage, structure-of-arrays, inline collections, or bitsets using the [data-layout guidance](../skills/performance-first-web-stack/references/performance.md#rust-data-layout-and-allocation); preserve handle validity and account for mutation and capacity costs. Efficient design and safe caching can complement each other. Keep relevant serialization, compression, SQL, routing, and end-to-end benchmarks, rerunning affected measurements when their implementation or environment changes.
+Use profiles and flamegraphs before changing allocators, introducing `unsafe`, or writing a native extension. For measured Rust allocation or memory-access costs, compare contiguous/indexed storage, structure-of-arrays, inline collections, or bitsets while following the [benchmarking rules](../skills/performance-first-web-stack/references/gotchas.md#benchmarking--performance-claims); preserve handle validity and account for mutation and capacity costs. Efficient design and safe caching can complement each other. Keep relevant serialization, compression, SQL, routing, and end-to-end benchmarks, rerunning affected measurements when their implementation or environment changes.
 
 ## Growth path
 
@@ -451,7 +453,7 @@ Adopt ClickHouse for analytical scans, DuckDB for embedded/batch analytics, Redp
 
 | Problem | Default | Scale or specialist path |
 | --- | --- | --- |
-| Frontend | Solid 2 (`@solidjs/vite-plugin` Start mode) or SolidStart 2 + Solid 1, with Bun + Vite/Rolldown | Astro islands; Marko for resumability; Leptos for Rust UI; templates + HTMX for HTML-driven interaction |
+| Frontend | Solid 2 + Vite, optional Start mode or SolidStart 2 + Solid 1, with Bun + Vite/Rolldown | Astro islands; Marko for resumability; Leptos for Rust UI; templates + HTMX for HTML-driven interaction |
 | Bun-side orchestration | Direct calls and `async`/`await` for simple page coordination | Effect for typed failures, resource scopes, and controlled concurrency |
 | Backend | Rust + Axum + Tokio + Tower | Modular services; gRPC/Tonic when the contract requires it |
 | Database | PostgreSQL 18 | Read replicas; Turso for embedded or tenant-owned data; ScyllaDB for a different partition model |
